@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "StealthGram - Lets Vanish Your Messages!",
+  "version": "1.0",
+  "description": "Enables self-destructing media in Telegram Web using a Sandboxed Worker.",
+  "permissions": [
+    "declarativeNetRequest",
+    "browsingData"
+  ],
+  "host_permissions": [
+    "*://*.telegram.org/*",
+    "*://*.web.telegram.org/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://web.telegram.org/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+      {
+          "resources": ["injected.js", "sandbox.html", "sandbox.js"],
+          "matches": ["*://web.telegram.org/*"]
+      }
+  ],
+  "sandbox": {
+      "pages": ["sandbox.html"]
+  },
+  "content_security_policy": {
+      "extension_pages": "script-src 'self'; object-src 'self';",
+      "sandbox": "sandbox allow-scripts allow-forms allow-popups allow-modals; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https: blob: data:; worker-src 'self' blob: data: https:;"
+  }
+}
